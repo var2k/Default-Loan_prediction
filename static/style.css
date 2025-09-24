@@ -1,0 +1,94 @@
+/* General Page Styling */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to right, #00c6ff, #0072ff);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 50px;
+}
+
+/* Card Container */
+.card {
+  background-color: #ffffffee;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  padding: 30px;
+  width: 100%;
+  max-width: 700px;
+}
+
+/* Headings */
+h2, h5, h6 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #004085;
+}
+
+/* Inputs and Form Controls */
+input, select {
+  font-size: 1rem;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ced4da;
+  transition: all 0.2s ease-in-out;
+}
+
+input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
+}
+
+/* Buttons */
+button {
+  padding: 12px;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  opacity: 0.95;
+}
+
+/* Step transitions */
+.step {
+  display: none;
+}
+.step.active {
+  display: block;
+}
+
+/* Alert / Result Box */
+#result {
+  font-weight: bold;
+  font-size: 1.1rem;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.alert-success {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.alert-danger {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 576px) {
+  .card {
+    padding: 20px;
+  }
+
+  input, button {
+    font-size: 0.95rem;
+  }
+}

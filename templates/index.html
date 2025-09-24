@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Loan Default Prediction</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    body {
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+      font-family: Arial, sans-serif;
+      color: #000;
+    }
+    .container {
+      margin-top: 40px;
+      max-width: 650px;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    }
+    .form-section {
+      display: none;
+    }
+    .form-section.active {
+      display: block;
+    }
+    .title {
+      text-align: center;
+      font-weight: bold;
+      font-size: 26px;
+      margin-bottom: 25px;
+      color: #0072ff;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: #0072ff;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="title">Loan Default Prediction 💰</div>
+
+    <!-- Step 1: Login -->
+    <div class="form-section active" id="step1">
+      <h5 class="mb-3">Step 1: Login</h5>
+      <form id="loginForm">
+        <input type="text" name="username" class="form-control mb-2" placeholder="Username" required>
+        <input type="password" name="password" class="form-control mb-2" placeholder="Password" required>
+        <button type="submit" class="btn btn-primary w-100">Login</button>
+      </form>
+      <div class="mt-3 text-center">
+        <button class="link-btn" onclick="showStep('step2')">New User? Register</button> |
+        <button class="link-btn" onclick="showStep('stepForgot')">Forgot Password?</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Register -->
+    <div class="form-section" id="step2">
+      <h5 class="mb-3">Step 2: Register</h5>
+      <form id="registerForm">
+        <input type="text" name="fullname" class="form-control mb-2" placeholder="Full Name" required>
+        <input type="email" name="email" class="form-control mb-2" placeholder="Email" required>
+        <input type="text" name="phone" class="form-control mb-2" placeholder="Phone Number" required>
+        <input type="text" name="aadhaar" class="form-control mb-2" placeholder="Aadhaar Number" required>
+        <input type="text" name="pancard" class="form-control mb-2" placeholder="PAN Number" required>
+        <input type="text" name="city" class="form-control mb-2" placeholder="City" required>
+        <input type="text" name="state" class="form-control mb-2" placeholder="State" required>
+        <input type="text" name="zip" class="form-control mb-3" placeholder="Zip Code" required>
+        <button type="submit" class="btn btn-success w-100">Register & Continue ➡️</button>
+      </form>
+      <div class="mt-3 text-center">
+        <button class="link-btn" onclick="showStep('step1')">Back to Login</button>
+      </div>
+    </div>
+
+    <!-- Step Forgot Password -->
+    <div class="form-section" id="stepForgot">
+      <h5 class="mb-3">Forgot Password</h5>
+      <form id="forgotForm">
+        <input type="email" name="email" class="form-control mb-3" placeholder="Enter your registered email" required>
+        <button type="submit" class="btn btn-warning w-100">Send Reset Link</button>
+      </form>
+      <div class="mt-3 text-center">
+        <button class="link-btn" onclick="showStep('step1')">Back to Login</button>
+      </div>
+    </div>
+
+    <!-- Step Reset Password -->
+    <div class="form-section" id="stepReset">
+      <h5 class="mb-3">Reset Password</h5>
+      <form id="resetForm">
+        <input type="password" name="newPassword" class="form-control mb-2" placeholder="Enter new password" required>
+        <input type="password" name="confirmPassword" class="form-control mb-3" placeholder="Confirm new password" required>
+        <button type="submit" class="btn btn-dark w-100">Reset Password</button>
+      </form>
+      <div class="mt-3 text-center">
+        <button class="link-btn" onclick="showStep('step1')">Back to Login</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Loan Application -->
+    <div class="form-section" id="step3">
+      <h5 class="mb-3">Step 3: Loan Application</h5>
+      <form id="loanForm">
+        <input name="no_of_dependents" type="number" class="form-control mb-2" placeholder="Number of Dependents" required>
+        <select name="education" class="form-control mb-2" required>
+          <option value="" disabled selected>Education</option>
+          <option value="Graduate">Graduate</option>
+          <option value="Not Graduate">Not Graduate</option>
+        </select>
+        <select name="self_employed" class="form-control mb-2" required>
+          <option value="" disabled selected>Self Employed?</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+        <input name="income_annum" type="number" class="form-control mb-2" placeholder="Annual Income" required>
+        <input name="loan_amount" type="number" class="form-control mb-2" placeholder="Loan Amount" required>
+        <input name="loan_term" type="number" class="form-control mb-2" placeholder="Loan Term (Months)" required>
+        <input name="cibil_score" type="number" class="form-control mb-2" placeholder="CIBIL Score" required>
+        <input name="residential_assets_value" type="number" class="form-control mb-2" placeholder="Residential Assets Value" required>
+        <input name="commercial_assets_value" type="number" class="form-control mb-2" placeholder="Commercial Assets Value" required>
+        <input name="luxury_assets_value" type="number" class="form-control mb-2" placeholder="Luxury Assets Value" required>
+        <input name="bank_asset_value" type="number" class="form-control mb-3" placeholder="Bank Asset Value" required>
+        <button type="submit" class="btn btn-dark w-100">Check Loan Risk</button>
+      </form>
+
+      <!-- Result -->
+      <div id="result" class="alert d-none text-center mt-3"></div>
+
+      <!-- Visualize and Export -->
+      <div class="d-flex justify-content-between mt-4">
+        <button class="btn btn-info" onclick="window.location.href='/export'">📥 Export Reviews</button>
+        <button class="btn btn-warning" onclick="window.location.href='/visualize'">📊 Visualize</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Logic -->
+  <script>
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const forgotForm = document.getElementById("forgotForm");
+    const resetForm = document.getElementById("resetForm");
+    const loanForm = document.getElementById("loanForm");
+
+    function showStep(stepId) {
+      document.querySelectorAll(".form-section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(stepId).classList.add("active");
+    }
+
+    loginForm.onsubmit = (e) => {
+      e.preventDefault();
+      // TODO: Validate login with backend
+      showStep("step3");
+    };
+
+    registerForm.onsubmit = (e) => {
+      e.preventDefault();
+      // TODO: Save user to backend
+      alert("✅ Registration successful!");
+      showStep("step3");
+    };
+
+    forgotForm.onsubmit = (e) => {
+      e.preventDefault();
+      // TODO: Send reset link / OTP from backend
+      alert("📩 Reset link sent to your email!");
+      showStep("stepReset");
+    };
+
+    resetForm.onsubmit = (e) => {
+      e.preventDefault();
+      const newPass = resetForm.newPassword.value;
+      const confirmPass = resetForm.confirmPassword.value;
+      if (newPass !== confirmPass) {
+        alert("❌ Passwords do not match!");
+        return;
+      }
+      // TODO: Update password in backend
+      alert("✅ Password reset successful!");
+      showStep("step1");
+    };
+
+    loanForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const formData = new FormData(loanForm);
+
+      try {
+        const res = await fetch("/predict", {
+          method: "POST",
+          body: formData,
+        });
+
+        const result = await res.json();
+        const resultEl = document.getElementById("result");
+
+        if (result.error) {
+          resultEl.className = "alert alert-danger";
+          resultEl.innerText = "❌ Error: " + result.error;
+        } else {
+          const isApproved = result.prediction.includes("Approved");
+          resultEl.className = isApproved ? "alert alert-success" : "alert alert-danger";
+          resultEl.innerText = `🔍 Loan Status: ${result.prediction} — Risk Score: ${result.probability}`;
+        }
+
+        resultEl.classList.remove("d-none");
+      } catch (error) {
+        console.error("Prediction error:", error);
+        alert("❌ Prediction failed.");
+      }
+    };
+  </script>
+</body>
+</html>
